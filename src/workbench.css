@@ -8,7 +8,7 @@
   font-size: 11px;
   overflow-wrap: anywhere;
 }
-.bag-pill[aria-pressed="true"], .bag-pill:hover:not(:disabled) {
+.bag-pill[aria-pressed="true"] {
   border-color: var(--red);
   background: #fff6d6;
 }
@@ -44,7 +44,10 @@
   display: grid; justify-items: center; border: 2px solid transparent; background: none; color: inherit; border-radius: 5px;
   padding: 1px 3px; min-width: 0; font-size: 13px; font-weight: 750; overflow-wrap: anywhere;
 }
-.partner-stage:hover { border-color: var(--red) }
+@media (hover: hover) and (pointer: fine) {
+  .bag-pill:hover:not(:disabled) { border-color: var(--red); background: #fff6d6 }
+  .partner-stage:hover { border-color: var(--red) }
+}
 .partner-stage:active { transform: translateY(-3px) }
 .partner-sprite { position: relative; display: grid; place-items: center; width: min(100%,165px); min-height: 105px; aspect-ratio: 1.2 }
 .partner-art { display: grid; width: min(100%,165px); min-width: 0 }

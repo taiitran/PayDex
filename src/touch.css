@@ -92,7 +92,7 @@
 .party svg { width: 32px; height: 32px }
 .party button b { font: 11px var(--pixel) }
 .set { display: inline-block; font: 11px var(--pixel); white-space: nowrap; padding: 1px 5px; background: #c53d30; color: #fff; border-radius: 3px; text-shadow: 1px 1px #82292b }
-.party button[aria-pressed=true], .party button:hover, .chips button:hover, .hardware:hover, .dock button:hover, .blue:hover, .tabs button:hover {
+.party button[aria-pressed=true] {
   border-color: var(--red); box-shadow: inset 0 0 0 2px white,0 0 0 1px #83262b,0 3px #0003;
 }
 .action-note { padding: 0 4px 5px; text-align: center; font-size: 11px }
@@ -108,7 +108,12 @@
   border-radius: 4px; padding: 6px 13px;
 }
 .dock .blue { margin-left: auto }
-.dock .blue:hover { border-color: var(--red) }
+@media (hover: hover) and (pointer: fine) {
+  .party button:hover, .chips button:hover, .hardware:hover, .dock button:hover, .blue:hover, .tabs button:hover {
+    border-color: var(--red); box-shadow: inset 0 0 0 2px white,0 0 0 1px #83262b,0 3px #0003;
+  }
+  .dock .blue:hover { border-color: var(--red) }
+}
 .reset { grid-column: 1/-1; margin-top: 5px; padding: 4px; font-size: 12px }
 .reset div { margin-top: 6px; display: flex; gap: 8px; justify-content: end }
 .rules-list { display: grid; align-content: start; gap: 13px; padding: 12px }

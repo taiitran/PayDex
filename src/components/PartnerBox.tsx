@@ -20,14 +20,14 @@ export default function PartnerBox({ partner, state, select, close }: {
     <div className="bag-tools">
       <input autoFocus type="search" aria-label="Search partners" placeholder="Name or Pokédex number"
         value={query} onChange={event => { setQuery(event.target.value); setPage(0) }}/>
-      <button className="bag-pill" aria-pressed={favorites} onClick={() => { setFavorites(!favorites); setPage(0) }}>Johto &amp; Classics</button>
+      <button className="bag-pill" aria-pressed={favorites} onClick={() => { setFavorites(current => !current); setPage(0) }}>Johto &amp; Classics</button>
     </div>
     <div className="partner-layout">
       <div className="partner-preview inset">
         <PartnerSprite partner={preview} state={sleep ? 'sleep' : state}/>
         <strong>{dexNumber(preview.id)} {roster[preview.id].name}</strong>
-        <button className="bag-pill" aria-pressed={preview.shiny} onClick={() => setPreview({ ...preview, shiny: !preview.shiny })}>★ Shiny</button>
-        <button className="bag-pill" aria-pressed={sleep} onClick={() => setSleep(!sleep)}>Sleep preview</button>
+        <button className="bag-pill" aria-pressed={preview.shiny} onClick={() => setPreview(current => ({ ...current, shiny: !current.shiny }))}>★ Shiny</button>
+        <button className="bag-pill" aria-pressed={sleep} onClick={() => setSleep(current => !current)}>Sleep preview</button>
       </div>
       <div className="partner-roster">
         <div className="partner-results" role="group" aria-label="Matching partners">

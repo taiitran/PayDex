@@ -13,6 +13,7 @@ body, h1, h2, h3, p, fieldset { margin: 0 }
 button, input, select, option { font: inherit; font-variant-numeric: tabular-nums; color: inherit; min-width: 0 }
 button, select, label:has(input[type=radio]), .switch-label { cursor: pointer }
 button { touch-action: manipulation }
+button, .bag-pill, .choice, .switch-label { -webkit-tap-highlight-color: transparent }
 button:active { translate: 0 1px }
 svg { flex: none; vertical-align: middle }
 svg[shape-rendering] { image-rendering: pixelated }
@@ -236,5 +237,5 @@ h2 { font: 16px/1.2 var(--pixel); text-shadow: 2px 2px #21243188; letter-spacing
 .select-field { position: relative; display: grid; align-items: center; font-size: 11px; width: 60% }
 .select-field > span { display: flex; gap: 4px; align-items: center; justify-content: space-between; overflow-wrap: anywhere }
 .select-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
-.select-field:focus-within { outline: 2px solid var(--red); outline-offset: 1px }
+.select-field:has(select:focus-visible) { outline: 2px solid var(--red); outline-offset: 1px }
 .error, .field-error { background: #ffeed8; color: #841b14; border: 2px solid #a83d29; padding: 4px; font-size: 11px; line-height: 1.45; width: 100%; overflow-wrap: break-word }
